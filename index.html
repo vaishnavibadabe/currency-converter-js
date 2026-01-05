@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Currency Converter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- <link rel="stylesheet" href="style/style.css"> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+</head>
+
+<body>
+
+    <body class="bg-dark text-light">
+
+        <div class="d-flex justify-content-center mt-5">
+            <div class="card bg-black text-light shadow-lg rounded-4 w-75">
+                <div class="card-body p-4">
+
+                    <!-- Header -->
+                    <p class="text-secondary mb-1">1 Indian Rupee equals</p>
+                    <h1 class="fw-bold display-6 mb-3">
+                        0.011 <span class="fs-4 fw-normal">United States Dollar</span>
+                    </h1>
+
+                    <small class="text-secondary">
+                        31 Dec, 3:06 pm UTC · From Morningstar
+                    </small>
+
+                    <!-- Inputs -->
+                    <div class="row mt-4 g-3 align-items-center">
+                        <div class="col-md-6">
+                            <div class="input-group bg-dark border rounded-3">
+                                <input type="text" class="form-control bg-dark text-light border-0" value="1">
+                                <span class="input-group-text bg-transparent border-0 fs-5 text-light">|</span>
+                                <select class="form-select bg-dark text-light border-0" name="country_one" id="country_one" onchange="calculaterate()">
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="input-group bg-dark border rounded-3">
+                                <input type="text" class="form-control bg-dark text-light border-0" value="0.011"
+                                    readonly>
+                                <span class="input-group-text bg-transparent border-0 fs-5 text-light">|</span>
+                                <select class="form-select bg-dark text-light border-0" name="country_two" id="country_two">
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Graph placeholder -->
+                    <!-- <div class="mt-4 p-4 bg-dark border rounded-3 text-center text-secondary">
+                        📈 Exchange rate graph (Chart.js can be added here)
+                    </div> -->
+
+                    <!-- Footer -->
+                    <!-- <div class="text-center mt-4">
+                        <button class="btn btn-outline-light rounded-pill px-4">
+                            More about INR/USD
+                        </button>
+                    </div> -->
+
+                </div>
+            </div>
+        </div>
+    </body>
+    <script src="script.js"></script>
+
+
+</html>

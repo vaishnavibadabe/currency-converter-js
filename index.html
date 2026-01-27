@@ -1,74 +1,133 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Currency Converter</title>
+    <title>Currency Converter - Real-Time Exchange Rates</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <!-- <link rel="stylesheet" href="style/style.css"> -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <div class="animated-background">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
 
-    <body class="bg-dark text-light">
-
-        <div class="d-flex justify-content-center mt-5">
-            <div class="card bg-black text-light shadow-lg rounded-4 w-75">
-                <div class="card-body p-4">
-
-                    <!-- Header -->
-                    <p class="text-secondary mb-1">1 Indian Rupee equals</p>
-                    <h1 class="fw-bold display-6 mb-3">
-                        0.011 <span class="fs-4 fw-normal">United States Dollar</span>
-                    </h1>
-
-                    <small class="text-secondary">
-                        31 Dec, 3:06 pm UTC · From Morningstar
-                    </small>
-
-                    <!-- Inputs -->
-                    <div class="row mt-4 g-3 align-items-center">
-                        <div class="col-md-6">
-                            <div class="input-group bg-dark border rounded-3">
-                                <input type="text" class="form-control bg-dark text-light border-0" value="1">
-                                <span class="input-group-text bg-transparent border-0 fs-5 text-light">|</span>
-                                <select class="form-select bg-dark text-light border-0" name="country_one" id="country_one" onchange="calculaterate()">
-                                </select>
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-6">
-                            <div class="input-group bg-dark border rounded-3">
-                                <input type="text" class="form-control bg-dark text-light border-0" value="0.011"
-                                    readonly>
-                                <span class="input-group-text bg-transparent border-0 fs-5 text-light">|</span>
-                                <select class="form-select bg-dark text-light border-0" name="country_two" id="country_two">
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Graph placeholder -->
-                    <!-- <div class="mt-4 p-4 bg-dark border rounded-3 text-center text-secondary">
-                        📈 Exchange rate graph (Chart.js can be added here)
-                    </div> -->
-
-                    <!-- Footer -->
-                    <!-- <div class="text-center mt-4">
-                        <button class="btn btn-outline-light rounded-pill px-4">
-                            More about INR/USD
-                        </button>
-                    </div> -->
-
+    <div class="container">
+        <div class="header-section">
+            <div class="logo-title-wrapper">
+                <div class="logo-container">
+                    <i class="bi bi-currency-exchange"></i>
+                </div>
+                <div class="title-group">
+                    <h1 class="main-title">Currency Converter</h1>
+                    <p class="subtitle">Real-time exchange rates at your fingertips</p>
                 </div>
             </div>
         </div>
-    </body>
-    <script src="script.js"></script>
 
+        <div class="converter-card">
+            <div class="rate-display">
+                <div class="rate-info">
+                    <p class="rate-label">Exchange Rate</p>
+                    <div class="rate-value-container">
+                        <span class="rate-from">1 <span id="fromCurrencyLabel">INR</span></span>
+                        <i class="bi bi-arrow-right-short rate-arrow"></i>
+                        <span class="rate-to" id="ratelabel">0.0117</span>
+                        <span id="toCurrencyLabel">USD</span>
+                    </div>
+                    <small class="rate-timestamp" id="timestamp">
+                        <i class="bi bi-clock"></i> Updating...
+                    </small>
+                </div>
+                <button class="refresh-btn" onclick="refreshRates()">
+                    <i class="bi bi-arrow-clockwise"></i>
+                </button>
+            </div>
+
+            <div class="converter-inputs">
+                <div class="input-wrapper">
+                    <label class="input-label">From</label>
+                    <div class="currency-input-group">
+                        <input type="number" class="currency-input" id="rateone" value="1" onkeyup="calculaterate('one')" placeholder="0.00">
+                        <select class="currency-select" name="country_one" id="country_one" onchange="calculaterate('one')">
+                        </select>
+                    </div>
+                </div>
+
+                <div class="swap-button-container">
+                    <button class="swap-btn" onclick="swapCurrencies()">
+                        <i class="bi bi-arrow-down-up"></i>
+                    </button>
+                </div>
+
+                <div class="input-wrapper">
+                    <label class="input-label">To</label>
+                    <div class="currency-input-group">
+                        <input type="number" class="currency-input" id="ratetwo" value="0" onkeyup="calculaterate('two')" placeholder="0.00">
+                        <select class="currency-select" name="country_two" id="country_two" onchange="calculaterate('two')">
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="popular-pairs">
+                <p class="popular-title">Popular Currency Pairs</p>
+                <div class="pairs-grid">
+                    <button class="pair-btn" onclick="selectPair('United States', 'India')">
+                        <span class="pair-text">USD → INR</span>
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                    <button class="pair-btn" onclick="selectPair('Germany', 'United States')">
+                        <span class="pair-text">EUR → USD</span>
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                    <button class="pair-btn" onclick="selectPair('United States', 'Japan')">
+                        <span class="pair-text">USD → JPY</span>
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                    <button class="pair-btn" onclick="selectPair('United States', 'China')">
+                        <span class="pair-text">USD → CNY</span>
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-section">
+            <div class="feature-card">
+                <i class="bi bi-lightning-charge-fill"></i>
+                <div class="feature-card-content">
+                    <h3>Real-Time Rates</h3>
+                    <p>Live exchange rates updated instantly</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <i class="bi bi-shield-check"></i>
+                <div class="feature-card-content">
+                    <h3>Accurate Data</h3>
+                    <p>Reliable currency conversion data</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <i class="bi bi-globe2"></i>
+                <div class="feature-card-content">
+                    <h3>Global Coverage</h3>
+                    <p>Support for 17+ currencies worldwide</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
 
 </html>
